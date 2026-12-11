@@ -6,7 +6,7 @@ WordPress-Plugin für einen tagesaktuellen Schneebericht: Backend-Formular mit A
 
 Entwickelt von [b83 – Strategisches Online Marketing](https://b83.at), Wolfgang Grabs-Schrempf, office@b83.at.
 
-- **Version:** 3.4.1
+- **Version:** 3.5.0
 - **Voraussetzungen:** WordPress 6.2+, PHP 8.1+
 - **Lizenz:** GPL-2.0-or-later
 
@@ -52,6 +52,12 @@ Optional: `data-items="id1,id2"`, `data-title="0"`. Die einbettende Domain muss 
 3. Altes Plugin deaktivieren und löschen.
 4. Bestehende Embed-Codes: Im `<script>`-Tag den Pfad von `/plugins/tvb-schneebericht/embed/tvb-sb-embed.js` auf `/plugins/b83-schneebericht/assets/js/embed.js` ändern. Die `<div class="tvb-sb-embed" …>`-Container können bleiben.
 
+## Mehrsprachigkeit (WPML)
+
+- Feste Texte (z. B. „Schneehöhe Tal“, „Mittel“) sind im Ordner `languages/` ins Englische übersetzt (`en_GB`, `en_US`).
+- Im Backend eingegebene Texte (Gruppentitel, Namen, Notizen, Info-Text) brauchen WPML String Translation. Sie erscheinen dort unter der Domain `b83-schneebericht-inhalte`, sobald die Seite mit dem Schneebericht einmal aufgerufen wurde.
+- Eine geänderte Notiz gilt als neuer Text und wird erst nach der Übersetzung wieder in der Fremdsprache angezeigt.
+
 ## Cache
 
 Nach jedem Speichern leert das Plugin den Seiten-Cache der Seiten, auf denen der Schneebericht vorkommt (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, SiteGround). Seiten werden erkannt, wenn sie den Shortcode ausgeben, und zusätzlich über eine Suche in Inhalten und Elementor-Daten. Abschaltbar unter *Shortcodes & Backup → Einstellungen*.
@@ -82,6 +88,7 @@ Bei einem öffentlichen Repository ist kein Token nötig.
 | `b83_schneebericht_data_saved` | Action | Nach jedem Speichern des Schneeberichts |
 | `b83_schneebericht_config_saved` | Action | Nach Änderung der Struktur |
 | `b83_schneebericht_section_html` | Filter | HTML eines Bereichs anpassen |
+| `b83_schneebericht_text` | Filter | Im Backend eingegebenen Text vor der Ausgabe ändern (z. B. übersetzen) |
 | `b83_schneebericht_default_config` | Filter | Ausgangsstruktur bei Neuinstallation |
 | `b83_schneebericht_purge_post_ids` | Filter | Seiten, deren Cache nach dem Speichern geleert wird |
 | `b83_admin_plugin_links` | Filter | Link je b83-Plugin auf der b83-Übersichtsseite |

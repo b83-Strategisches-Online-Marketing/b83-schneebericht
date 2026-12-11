@@ -14,6 +14,7 @@ use B83\Schneebericht\Frontend\Embed;
 use B83\Schneebericht\Frontend\Renderer;
 use B83\Schneebericht\Frontend\Shortcodes;
 use B83\Schneebericht\Integrations\CachePurge;
+use B83\Schneebericht\Integrations\Wpml;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -49,6 +50,7 @@ final class Plugin {
 
 		$cache = new CachePurge( $this->repository );
 		$cache->register();
+		( new Wpml() )->register();
 
 		( new Updater() )->register();
 		( new Shortcodes( $this->renderer, $cache ) )->register();

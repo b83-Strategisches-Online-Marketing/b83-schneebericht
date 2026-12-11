@@ -75,7 +75,7 @@ final class Renderer {
 			<?php endif; ?>
 
 			<?php if ( '' !== $a['info_rich'] ) : ?>
-				<div class="tvb-sb__richtext"><?php echo wp_kses_post( wpautop( $a['info_rich'] ) ); ?></div>
+				<div class="tvb-sb__richtext"><?php echo wp_kses_post( wpautop( $this->text( $a['info_rich'] ) ) ); ?></div>
 			<?php endif; ?>
 
 			<div class="tvb-sb__kompakt">
@@ -84,7 +84,7 @@ final class Renderer {
 						<?php if ( '' !== trim( (string) $k[ $key ] ) ) : ?>
 							<div class="tvb-kv">
 								<div class="tvb-kv__k"><?php echo esc_html( $label ); ?></div>
-								<div class="tvb-kv__v"><?php echo esc_html( $k[ $key ] ); ?></div>
+								<div class="tvb-kv__v"><?php echo esc_html( $this->text( $k[ $key ] ) ); ?></div>
 							</div>
 						<?php endif; ?>
 					<?php endforeach; ?>
@@ -115,7 +115,7 @@ final class Renderer {
 		?>
 		<section class="b83-sb tvb-sb <?php echo esc_attr( $css_class ); ?> tvb-sb--tpl-<?php echo esc_attr( $opts['template'] ); ?>">
 			<?php if ( $opts['title'] ) : ?>
-				<h3 class="tvb-sb__title"><?php echo esc_html( $group['title'] ); ?></h3>
+				<h3 class="tvb-sb__title"><?php echo esc_html( $this->text( $group['title'] ) ); ?></h3>
 			<?php endif; ?>
 
 			<div class="tvb-sb__table">
@@ -124,13 +124,14 @@ final class Renderer {
 					if ( $item['hidden'] || ( null !== $only && ! in_array( $item_id, $only, true ) ) ) {
 						continue;
 					}
-					$r = $rows[ $item_id ] ?? GroupTypes::default_row( $group['type'] );
+					$r     = $rows[ $item_id ] ?? GroupTypes::default_row( $group['type'] );
+					$label = $this->text( $item['label'] );
 
 					if ( $is_loipe ) :
 						$tooltip = $this->ampel_label( $r['ampel'] );
 						?>
 						<div class="tvb-sb__row tvb-sb__row--loipe">
-							<div class="tvb-sb__cell tvb-sb__cell--name"><?php echo esc_html( $item['label'] ); ?></div>
+							<div class="tvb-sb__cell tvb-sb__cell--name"><?php echo esc_html( $label ); ?></div>
 							<div class="tvb-sb__cell tvb-sb__cell--ampel">
 								<span class="tvb-ampel tvb-ampel--<?php echo esc_attr( $r['ampel'] ); ?>" role="img" title="<?php echo esc_attr( $tooltip ); ?>" aria-label="<?php echo esc_attr( $tooltip ); ?>"></span>
 							</div>
@@ -138,10 +139,10 @@ final class Renderer {
 								<span class="tvb-pill tvb-pill--diff"><?php echo esc_html( GroupTypes::difficulty_options()[ $r['difficulty'] ] ?? '' ); ?></span>
 								<span class="tvb-pill tvb-pill--style"><?php echo esc_html( $this->style_label( $r['style'] ) ); ?></span>
 							</div>
-							<div class="tvb-sb__cell tvb-sb__cell--note"><?php echo esc_html( $r['note'] ); ?></div>
+							<div class="tvb-sb__cell tvb-sb__cell--note"><?php echo esc_html( $this->text( $r['note'] ) ); ?></div>
 							<div class="tvb-sb__cell tvb-sb__cell--link">
 								<?php if ( '' !== $r['link'] ) : ?>
-									<a class="tvb-extlink" href="<?php echo esc_url( $r['link'] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Name der Loipe */ __( 'Weitere Infos zu %s (externer Link)', 'b83-schneebericht' ), $item['label'] ) ); ?>">
+									<a class="tvb-extlink" href="<?php echo esc_url( $r['link'] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Name der Loipe */ __( 'Weitere Infos zu %s (externer Link)', 'b83-schneebericht' ), $label ) ); ?>">
 										<svg class="tvb-extlink__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"></path><path d="M5 5h7v2H7v10h10v-5h2v7H5V5z"></path></svg>
 									</a>
 								<?php endif; ?>
@@ -150,11 +151,11 @@ final class Renderer {
 					<?php else : ?>
 						<?php $open = ! empty( $r['open'] ); ?>
 						<div class="tvb-sb__row tvb-sb__row--openclose <?php echo $open ? 'is-open' : 'is-closed'; ?>">
-							<div class="tvb-sb__cell tvb-sb__cell--name"><?php echo esc_html( $item['label'] ); ?></div>
+							<div class="tvb-sb__cell tvb-sb__cell--name"><?php echo esc_html( $label ); ?></div>
 							<div class="tvb-sb__cell tvb-sb__cell--status">
 								<span role="img" aria-label="<?php echo esc_attr( $open ? __( 'geöffnet', 'b83-schneebericht' ) : __( 'geschlossen', 'b83-schneebericht' ) ); ?>"><?php echo $open ? '✅' : '⛔'; ?></span>
 							</div>
-							<div class="tvb-sb__cell tvb-sb__cell--note"><?php echo esc_html( $r['note'] ); ?></div>
+							<div class="tvb-sb__cell tvb-sb__cell--note"><?php echo esc_html( $this->text( $r['note'] ) ); ?></div>
 						</div>
 					<?php endif; ?>
 				<?php endforeach; ?>
@@ -162,6 +163,16 @@ final class Renderer {
 		</section>
 		<?php
 		return (string) ob_get_clean();
+	}
+
+	/** Im Backend eingegebener Text, für Übersetzungs-Plugins filterbar. */
+	private function text( string $text ): string {
+		/**
+		 * Filtert einen im Backend eingegebenen Text vor der Ausgabe.
+		 *
+		 * @param string $text Text.
+		 */
+		return (string) apply_filters( 'b83_schneebericht_text', $text );
 	}
 
 	private function ampel_label( string $ampel ): string {

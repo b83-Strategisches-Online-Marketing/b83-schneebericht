@@ -1,0 +1,62 @@
+msgid ""
+msgstr "Project-Id-Version: b83 Schneebericht\nLanguage: en_US\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: b83-schneebericht\n"
+
+msgid "Gelb – teilweise geöffnet"
+msgstr "Yellow – partly open"
+
+msgid "Grün – geöffnet"
+msgstr "Green – open"
+
+msgid "Klassische & skating Loipe"
+msgstr "Classic & skating trail"
+
+msgid "Klassische Loipe"
+msgstr "Classic trail"
+
+msgid "Lawinenwarnstufe"
+msgstr "Avalanche danger level"
+
+msgid "Leicht"
+msgstr "Easy"
+
+msgid "Link öffnen"
+msgstr "Open link"
+
+msgid "Mittel"
+msgstr "Intermediate"
+
+msgid "Neuschnee (24h)"
+msgstr "Fresh snow (24h)"
+
+msgid "Rot – gesperrt"
+msgstr "Red – closed"
+
+msgid "Schneehöhe Berg"
+msgstr "Snow depth (mountain)"
+
+msgid "Schneehöhe Tal"
+msgstr "Snow depth (valley)"
+
+msgid "Schwierig"
+msgstr "Difficult"
+
+msgid "Skating Loipe"
+msgstr "Skating trail"
+
+msgid "Temperatur im Tal"
+msgstr "Valley temperature"
+
+msgid "Unbekannter Bereich."
+msgstr "Unknown section."
+
+msgid "Weitere Infos zu %s (externer Link)"
+msgstr "More information about %s (external link)"
+
+msgid "Wetter-App"
+msgstr "Weather app"
+
+msgid "geschlossen"
+msgstr "closed"
+
+msgid "geöffnet"
+msgstr "open"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.5.0 – 2026-12-11
+
+### Neu
+- Englische Übersetzung der Texte im Frontend
+- Im Backend eingegebene Texte lassen sich mit WPML String Translation übersetzen
+
+### Behoben
+- Automatisches Speichern: Die Antwort wird nicht mehr durch fremde Ausgaben unlesbar
+
 ## 3.4.1 – 2026-11-01
 
 ### Behoben
