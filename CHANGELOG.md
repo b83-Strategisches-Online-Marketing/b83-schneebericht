@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 3.6.0 – 2026-12-16
 
 ### Neu
 - Einbettung mit `data-mode="inline"`: Der Bericht steht direkt in der Seite und übernimmt Schrift und Farben der einbettenden Website
