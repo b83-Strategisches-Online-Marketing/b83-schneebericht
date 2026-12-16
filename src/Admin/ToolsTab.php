@@ -75,7 +75,7 @@ final class ToolsTab {
 		$config   = $this->repository->get_config();
 		$sections = array_merge( array( 'allgemein' ), array_keys( $config['groups'] ) );
 		$first    = $sections[1] ?? 'allgemein';
-		$snippet  = '<div class="b83-sb-embed" data-origin="' . home_url( '/' ) . '" data-section="' . $first . '"></div>' . "\n"
+		$snippet  = '<div class="b83-sb-embed" data-origin="' . home_url( '/' ) . '" data-section="' . $first . '" data-mode="inline"></div>' . "\n"
 			. '<script async src="' . Embed::script_url() . '"></script>';
 		$origins  = $this->repository->get_settings()['embed_origins'];
 
@@ -84,7 +84,10 @@ final class ToolsTab {
 		echo '<textarea class="large-text code b83-sb-copy" rows="3" readonly onclick="this.select()">' . esc_textarea( $snippet ) . '</textarea>';
 		echo '<p><strong>data-section:</strong> <code>' . esc_html( implode( ' | ', $sections ) ) . '</code><br>';
 		echo '<strong>data-items</strong> ' . esc_html__( '(optional): kommagetrennte IDs', 'b83-schneebericht' ) . '<br>';
-		echo '<strong>data-title="0"</strong> ' . esc_html__( '(optional): Überschrift ausblenden', 'b83-schneebericht' ) . '</p>';
+		echo '<strong>data-title="0"</strong> ' . esc_html__( '(optional): Überschrift ausblenden', 'b83-schneebericht' ) . '<br>';
+		echo '<strong>data-mode="inline"</strong> ' . esc_html__( '(optional): Bericht direkt in die Seite setzen, er übernimmt dann Schrift und Farben der Seite. Ohne diese Angabe erscheint er in einem iFrame.', 'b83-schneebericht' ) . '<br>';
+		echo '<strong>data-lang</strong> ' . esc_html__( '(optional): Sprache, z. B. „en“. Ohne Angabe gilt die Sprache der einbettenden Seite.', 'b83-schneebericht' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Pro Container genau ein Wert für data-section. Für mehrere Bereiche mehrere Container einfügen.', 'b83-schneebericht' ) . '</p>';
 
 		if ( empty( $origins ) ) {
 			echo '<p class="b83-sb-warning">' . esc_html__( 'Derzeit darf keine fremde Website einbetten. Erlaubte Websites unten in den Einstellungen eintragen.', 'b83-schneebericht' ) . '</p>';

@@ -43,7 +43,16 @@ Die bisherigen Shortcodes `[tvb_schnee_allgemein]`, `[tvb_schnee_loipen_abtenau]
 <script async src="https://www.example.at/wp-content/plugins/b83-schneebericht/assets/js/embed.js"></script>
 ```
 
-Optional: `data-items="id1,id2"`, `data-title="0"`. Die einbettende Domain muss unter *Schneebericht → Shortcodes & Backup → Einstellungen* freigegeben sein.
+Optional:
+
+- `data-items="id1,id2"`: nur bestimmte Einträge
+- `data-title="0"`: Überschrift ausblenden
+- `data-mode="inline"`: Der Bericht wird direkt in die Seite gesetzt und übernimmt Schrift, Farben und Abstände des Themes. Ohne diese Angabe erscheint er wie bisher in einem iFrame. Scheitert das Laden (Website nicht freigegeben, ältere Plugin-Version auf der Quellseite), kommt automatisch der iFrame.
+- `data-lang="en"`: Sprache des Berichts. Ohne Angabe gilt das `lang`-Attribut der einbettenden Seite. Mit WPML schaltet die Quellseite auf diese Sprache um (Texte aus WPML String Translation der Quellseite), sonst werden nur die festen Texte aus `languages/` übersetzt.
+
+Pro Container genau ein Bereich in `data-section`. Die einbettende Domain muss unter *Schneebericht → Shortcodes & Backup → Einstellungen* freigegeben sein. `https://*.example.at` gilt nur für Subdomains, `https://example.at` muss bei Bedarf zusätzlich eingetragen werden.
+
+Läuft auf der einbettenden Seite WP Rocket mit „JavaScript verzögern“, `embed.js` dort als Ausnahme eintragen, sonst erscheint der Bericht erst nach der ersten Interaktion.
 
 ## Umstieg vom alten Plugin „TVB Schneebericht“
 
@@ -88,6 +97,7 @@ Bei einem öffentlichen Repository ist kein Token nötig.
 | `b83_schneebericht_data_saved` | Action | Nach jedem Speichern des Schneeberichts |
 | `b83_schneebericht_config_saved` | Action | Nach Änderung der Struktur |
 | `b83_schneebericht_section_html` | Filter | HTML eines Bereichs anpassen |
+| `b83_schneebericht_embed_locale` | Filter | Locale für eingebettete Berichte (Parameter: Locale, Sprachcode der einbettenden Seite) |
 | `b83_schneebericht_text` | Filter | Im Backend eingegebenen Text vor der Ausgabe ändern (z. B. übersetzen) |
 | `b83_schneebericht_default_config` | Filter | Ausgangsstruktur bei Neuinstallation |
 | `b83_schneebericht_purge_post_ids` | Filter | Seiten, deren Cache nach dem Speichern geleert wird |

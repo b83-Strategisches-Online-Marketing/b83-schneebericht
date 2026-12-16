@@ -1,5 +1,11 @@
 # Changelog
 
+## Unveröffentlicht
+
+### Neu
+- Einbettung mit `data-mode="inline"`: Der Bericht steht direkt in der Seite und übernimmt Schrift und Farben der einbettenden Website
+- Eingebettete Berichte erscheinen in der Sprache der einbettenden Seite (WPML und Sprachdateien), auch im iFrame
+
 ## 3.5.0 – 2026-12-11
 
 ### Neu
